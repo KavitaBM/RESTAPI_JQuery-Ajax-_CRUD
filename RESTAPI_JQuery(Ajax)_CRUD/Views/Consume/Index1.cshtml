@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+
+<html>
+<body>
+    <form>
+        <input type="text" id="txt1" placeholder="Search" />
+        <input type="submit" id="btn" value="Search" /><br /><br />
+        <table id="tbl" border="1"></table>
+    </form>
+	<script src="~/Scripts/jquery-3.7.0.js"></script>
+    <script>
+	$("#btn").click(fun1);
+	function fun1(event)
+	{
+		event.preventDefault();
+		$.ajax({url:"/api/Product?str="+$("#txt1").val(), type:"Get", success:fun2, error:fun3})
+	}
+    function fun2(response) {
+            $("#tbl").html("<tr><th>ProductId</th><th>ProductName</th><th>ProductDescription</th><th>ProductQuantity</th></tr>")
+            for (var i = 0; i < response.length; i++) {
+                $("#tbl").append("<tr><td>" + response[i].ProductId + "</td><td>" + response[i].ProductName + "</td><td>" + response[i].ProductDescription + "</td><td>" + response[i].ProductQuantity + "</td></tr>")
+            }
+    }
+    function fun3(ex) {
+            alert(ex.responseText);
+    }
+    </script>
+</body>
+</html>

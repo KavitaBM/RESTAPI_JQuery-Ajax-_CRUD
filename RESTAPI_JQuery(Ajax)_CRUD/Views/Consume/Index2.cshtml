@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+
+<html>
+<body>
+    <form>
+        Product Name:<input type="text" id="txt1" /><br/>
+        Product Description:<input type="text" id="txt2" /><br/>
+        Product Quantity:<input type="text" id="txt3" /><br/>
+        <input type="submit" id="btn" value="Insert" /><br/>
+        <div id="div1"></div>
+    </form>
+        <script src="~/Scripts/jquery-3.7.0.js"></script>
+        <script>
+        $("#btn").click(fun1);
+        function fun1(event)
+        {
+	        event.preventDefault();
+	        var mydata={"ProductName":$("#txt1").val(), "ProductDescription":$("#txt2").val(), "ProductQuantity":$("#txt3").val()};
+	        $.ajax({url:"/api/Product", type:"Post", data:mydata, success:fun2, error:fun3})
+        }
+        function fun2(response)
+        {
+  	        $("#div1").html(response);
+        }
+        function fun3(ex)
+        {
+	        alert(ex.responseText);
+        }
+        </script>
+</body>
+</html>

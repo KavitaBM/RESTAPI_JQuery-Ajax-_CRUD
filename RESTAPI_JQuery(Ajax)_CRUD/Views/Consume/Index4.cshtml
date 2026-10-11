@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+    <form>
+        Existing ProductId<input type="text" id="txt1" /><br/>
+        <input id="btn" type="submit" value="Delete" /><br/>
+    </form>
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+    <script>
+        $("#btn").click(fun1);
+        function fun1(event) {
+            event.preventDefault();
+            $.ajax({ url: "/api/Product?id=" + $("#txt1").val(), type: "Delete", success: fun2, error: fun3 });
+        }
+        function fun2(response) {
+            alert(response);
+        }
+        function fun3(ex) {
+            alert(ex.responseText);
+        }
+    </script>
+</body>
+</html>
